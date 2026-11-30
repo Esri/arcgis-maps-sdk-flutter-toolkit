@@ -21,3 +21,10 @@ For additional information including how to get an access token, see: https://de
 ### Running individual examples
 
 After following the required steps above, you can also run individual examples if desired from their corresponding `.dart` files, which all contain a `main()` function.
+
+### Security scanner probe
+
+`lib/security_scan_probe.dart` is an intentionally insecure, standalone PR
+scanner probe. It accepts invalid HTTPS certificates and must not be used in an
+application or with sensitive data. It is not connected to the example viewer.
+Remove it and this section after testing; do not merge them into a shared branch.
