@@ -1,5 +1,5 @@
 //
-// Copyright 2025 Esri
+// Copyright 2026 Esri
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,10 +15,9 @@
 //
 
 import 'package:arcgis_maps/arcgis_maps.dart';
-import 'package:arcgis_maps_toolkit_example/example_overview_map_with_local_scene.dart';
-import 'package:arcgis_maps_toolkit_example/example_overview_map_with_map.dart';
-import 'package:arcgis_maps_toolkit_example/example_overview_map_with_scene.dart';
-import 'package:flutter/material.dart';
+import 'package:arcgis_maps_toolkit_example/floor_filter/example_floor_filter_map.dart';
+import 'package:arcgis_maps_toolkit_example/floor_filter/example_floor_filter_scene.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // Supply your apiKey using the --dart-define-from-file command line argument.
@@ -31,36 +30,22 @@ void main() {
     ArcGISEnvironment.apiKey = apiKey;
   }
 
-  final colorScheme = ColorScheme.fromSeed(seedColor: Colors.deepPurple);
-  runApp(
-    MaterialApp(
-      theme: ThemeData(
-        colorScheme: colorScheme,
-        appBarTheme: AppBarTheme(backgroundColor: colorScheme.inversePrimary),
-      ),
-      home: const ExampleOverviewMap(),
-    ),
-  );
+  runApp(const MaterialApp(home: ExampleFloorFilter()));
 }
 
-enum OverviewMapExample {
-  overviewMapWithMap(
-    'Overview Map with map',
-    'Example of overview map with map.',
-    ExampleOverviewMapWithMap.new,
+enum FloorFilterExample {
+  map(
+    'Floor Filter Map',
+    'Example of floor filter with map.',
+    ExampleFloorFilterMap.new,
   ),
-  overviewMapWithScene(
-    'Overview Map with scene',
-    'Example of overview map with scene.',
-    ExampleOverviewMapWithScene.new,
-  ),
-  overviewMapWithLocalScene(
-    'Overview Map with local scene',
-    'Example of overview map with local scene.',
-    ExampleOverviewMapWithLocalScene.new,
+  scene(
+    'Floor Filter Scene',
+    'Example of floor filter with scene.',
+    ExampleFloorFilterScene.new,
   );
 
-  const OverviewMapExample(this.title, this.subtitle, this.constructor);
+  const FloorFilterExample(this.title, this.subtitle, this.constructor);
 
   final String title;
   final String subtitle;
@@ -82,18 +67,22 @@ enum OverviewMapExample {
   }
 }
 
-class ExampleOverviewMap extends StatelessWidget {
-  const ExampleOverviewMap({super.key});
+class ExampleFloorFilter extends StatelessWidget {
+  const ExampleFloorFilter({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('OverviewMap')),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(10),
-        itemCount: OverviewMapExample.values.length,
-        itemBuilder: (context, index) =>
-            OverviewMapExample.values[index].buildCard(context),
+      appBar: AppBar(title: const Text('Floor Filter')),
+      body: SafeArea(
+        left: false,
+        right: false,
+        child: ListView.builder(
+          padding: const EdgeInsets.all(10),
+          itemCount: FloorFilterExample.values.length,
+          itemBuilder: (context, index) =>
+              FloorFilterExample.values[index].buildCard(context),
+        ),
       ),
     );
   }

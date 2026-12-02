@@ -16,7 +16,7 @@
 
 import 'package:arcgis_maps/arcgis_maps.dart';
 import 'package:arcgis_maps_toolkit/arcgis_maps_toolkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // Supply your apiKey using the --dart-define-from-file command line argument.
@@ -29,25 +29,24 @@ void main() {
     ArcGISEnvironment.apiKey = apiKey;
   }
 
-  runApp(const MaterialApp(home: ExampleOverviewMapWithMap()));
+  runApp(const MaterialApp(home: ExampleCompassMap()));
 }
 
-class ExampleOverviewMapWithMap extends StatefulWidget {
-  const ExampleOverviewMapWithMap({super.key});
+class ExampleCompassMap extends StatefulWidget {
+  const ExampleCompassMap({super.key});
 
   @override
-  State<ExampleOverviewMapWithMap> createState() =>
-      _ExampleOverviewMapWithMapState();
+  State<ExampleCompassMap> createState() => _ExampleCompassMapState();
 }
 
-class _ExampleOverviewMapWithMapState extends State<ExampleOverviewMapWithMap> {
+class _ExampleCompassMapState extends State<ExampleCompassMap> {
   // Create a map view controller.
   final _mapViewController = ArcGISMapView.createController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('OverviewMap with Map')),
+      appBar: AppBar(title: const Text('Compass Map')),
       body: Stack(
         children: [
           // Add a map view to the widget tree and set a controller.
@@ -55,9 +54,9 @@ class _ExampleOverviewMapWithMapState extends State<ExampleOverviewMapWithMap> {
             controllerProvider: () => _mapViewController,
             onMapViewReady: onMapViewReady,
           ),
-          // Create an overview map and display on top of the map view in a stack.
-          // Pass the overview map the corresponding map view controller.
-          OverviewMap(controllerProvider: () => _mapViewController),
+          // Create a compass and display on top of the map view in a stack.
+          // Pass the compass the corresponding map view controller.
+          Compass(controllerProvider: () => _mapViewController),
         ],
       ),
     );
@@ -67,8 +66,9 @@ class _ExampleOverviewMapWithMapState extends State<ExampleOverviewMapWithMap> {
     // Set a map with a basemap style and initial viewpoint to the map view controller.
     final map = ArcGISMap.withBasemapStyle(BasemapStyle.arcGISTopographic)
       ..initialViewpoint = Viewpoint.fromCenter(
-        ArcGISPoint(x: 4, y: 40, spatialReference: SpatialReference.wgs84),
-        scale: 40000000,
+        ArcGISPoint(x: 4, y: 51, spatialReference: SpatialReference.wgs84),
+        scale: 20000000,
+        rotation: -45,
       );
     _mapViewController.arcGISMap = map;
   }

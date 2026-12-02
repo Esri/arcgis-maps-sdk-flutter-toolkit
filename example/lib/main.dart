@@ -15,13 +15,14 @@
 //
 
 import 'package:arcgis_maps/arcgis_maps.dart';
-import 'package:arcgis_maps_toolkit_example/example_authenticator.dart';
-import 'package:arcgis_maps_toolkit_example/example_basemap_gallery.dart';
-import 'package:arcgis_maps_toolkit_example/example_building_explorer.dart';
-import 'package:arcgis_maps_toolkit_example/example_compass.dart';
-import 'package:arcgis_maps_toolkit_example/example_overview_map.dart';
-import 'package:arcgis_maps_toolkit_example/example_popup.dart';
-import 'package:flutter/material.dart';
+import 'package:arcgis_maps_toolkit_example/authenticator/example_authenticator.dart';
+import 'package:arcgis_maps_toolkit_example/basemap_gallery/example_basemap_gallery.dart';
+import 'package:arcgis_maps_toolkit_example/building_explorer/example_building_explorer.dart';
+import 'package:arcgis_maps_toolkit_example/compass/example_compass.dart';
+import 'package:arcgis_maps_toolkit_example/floor_filter/example_floor_filter.dart';
+import 'package:arcgis_maps_toolkit_example/overview_map/example_overview_map.dart';
+import 'package:arcgis_maps_toolkit_example/popup_view/example_popup_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // Supply your apiKey using the --dart-define-from-file command line argument.
@@ -57,10 +58,20 @@ enum ComponentExample {
     'Browse basemaps and apply the selection to a map',
     ExampleBasemapGallery.new,
   ),
+  buildingExplorer(
+    'BuildingExplorer',
+    'Filters a BuildingSceneLayer by floor level and category sublayers',
+    ExampleBuildingExplorer.new,
+  ),
   compass(
     'Compass',
     'Visualizes current rotation of map/scene and resets the rotation to north on tap',
     ExampleCompass.new,
+  ),
+  floorFilter(
+    'FloorFilter',
+    'Browse the sites, facilities, and levels of a floor aware GeoModel',
+    ExampleFloorFilter.new,
   ),
   overviewMap(
     'OverviewMap',
@@ -71,11 +82,6 @@ enum ComponentExample {
     'PopupView',
     'Displays a popup for a feature, including fields, media, and attachments',
     PopupExample.new,
-  ),
-  buildingExplorer(
-    'BuildingExplorer',
-    'Filters a BuildingSceneLayer by floor level and category sublayers',
-    ExampleBuildingExplorer.new,
   );
 
   const ComponentExample(this.title, this.subtitle, this.constructor);

@@ -10,16 +10,18 @@ topics:
 publish_to: none
 
 environment:
-  sdk: '>=3.12.1 <4.0.0'
-  flutter: '>=3.44.1'
+  sdk: '>=3.13.7 <4.0.0'
+  flutter: '>=3.47.8'
 
 dependencies:
-  arcgis_maps: ^300.1.0
-  file_picker: ^12.0.0-beta.7
+  arcgis_maps: ^300.2.0
+  async: ^2.13.1
+  file_picker: ^13.1.0
   fl_chart: ^1.2.0
   flutter:
     sdk: flutter
   html: ^0.15.6
+  material_ui: ^1.5.0
   open_file: ^4.0.0
   path_provider: ^2.1.6
   shared_preferences: ^2.5.5
@@ -31,6 +33,9 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+
+dependency_overrides:
+  xml: ^7.0.1
 
 flutter:
   config:
