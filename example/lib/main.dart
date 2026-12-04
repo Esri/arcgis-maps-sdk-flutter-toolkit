@@ -84,7 +84,7 @@ enum ComponentExample {
     PopupExample.new,
   );
 
-  const ComponentExample(this.title, this.subtitle, this.constructor);
+  ComponentExample(this.title, this.subtitle, this.constructor);
 
   final String title;
   final String subtitle;
